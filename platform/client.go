@@ -130,6 +130,9 @@ func WithClientTimeout(timeout time.Duration) Option {
 	}
 }
 
+// maxResponseBodySize limits the response body read from Percona Platform, counted after decompression.
+const maxResponseBodySize = 64 << 10
+
 // Client is HTTP Percona Platform client.
 type Client struct {
 	restyClient *resty.Client
@@ -140,7 +143,8 @@ func New(opts ...Option) *Client {
 	c := &Client{
 		restyClient: resty.New().
 			SetContentLength(true).
-			SetCloseConnection(false),
+			SetCloseConnection(false).
+			SetResponseBodyLimit(maxResponseBodySize),
 	}
 
 	for _, opt := range opts {
