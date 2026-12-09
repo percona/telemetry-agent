@@ -92,7 +92,7 @@ jobs:
           git diff --exit-code
 
       - name: Run code linters
-        uses: reviewdog/action-golangci-lint@v2.10.0
+        uses: reviewdog/action-golangci-lint@v2.10.2
         if: ${{ github.event_name == 'pull_request' }}
         with:
           github_token: ${{ secrets.ROBOT_TOKEN || secrets.GITHUB_TOKEN }}
